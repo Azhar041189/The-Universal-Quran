@@ -1,0 +1,9 @@
+{
+  "name": "The Universal Quran",
+  "description": "A dual-experience Islamic education platform offering storybook narratives for 'Little Hearts' (Kids) and profound historical and psychological insights for 'Deep Souls' (Adults).",
+  "requestFramePermissions": [
+    "microphone",
+    "camera",
+    "geolocation"
+  ]
+}
