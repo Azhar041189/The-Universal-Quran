@@ -4,6 +4,7 @@ import { ContentResponse, ExperienceMode, StorySegment } from '../types';
 import { GeminiService } from '../services/geminiService';
 import { AudioPlayer } from './AudioPlayer';
 import { SummaryVideo } from './SummaryVideo';
+import { LinguisticAlchemist } from './LinguisticAlchemist';
 import { PlayerCommand } from '../App';
 
 interface ContentDisplayProps {
@@ -64,6 +65,7 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({ content, mode, g
   const [adultImage, setAdultImage] = useState<string | null>(null);
   const [loadingAdultImage, setLoadingAdultImage] = useState(false);
   const [quizAnswered, setQuizAnswered] = useState(false);
+  const [isAlchemistOpen, setIsAlchemistOpen] = useState(false);
 
   useEffect(() => {
     const fetchAdultImage = async () => {
@@ -126,6 +128,13 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({ content, mode, g
   const renderAdultsContent = () => {
     return (
       <div className="space-y-32">
+        <LinguisticAlchemist 
+          isOpen={isAlchemistOpen} 
+          onClose={() => setIsAlchemistOpen(false)} 
+          gemini={gemini} 
+          verseText={content.content_adults.translation_meaning} 
+        />
+
         {/* Divine Recitation & Meaning */}
         <div className="space-y-12">
           <div className="flex flex-col items-center gap-10">
@@ -140,10 +149,17 @@ export const ContentDisplay: React.FC<ContentDisplayProps> = ({ content, mode, g
           </div>
           <div className="glass-card p-12 md:p-20 rounded-[4rem] border-none text-center space-y-10 relative overflow-hidden bg-white/[0.01]">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 h-1 w-24 bg-amber-500/40 rounded-full" />
-            <div className="space-y-6">
+            <div className="space-y-8">
               <p className="text-2xl md:text-3xl font-light text-white italic serif leading-relaxed">
                 {content.content_adults.translation_meaning}
               </p>
+              <button 
+                onClick={() => setIsAlchemistOpen(true)}
+                className="inline-flex items-center gap-4 px-8 py-3 bg-amber-500/10 border border-amber-500/20 rounded-full text-[9px] font-black uppercase tracking-widest text-amber-500 hover:bg-amber-500 hover:text-black transition-all group"
+              >
+                <div className="w-1.5 h-1.5 rounded-full bg-amber-500 group-hover:bg-black animate-pulse" />
+                Alchemical Breakdown
+              </button>
               {content.content_adults.translation_meaning_urdu && (
                 <p className="text-xl md:text-2xl font-medium text-amber-500/60 leading-relaxed italic dir-rtl">
                   {content.content_adults.translation_meaning_urdu}
